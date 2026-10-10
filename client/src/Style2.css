@@ -1,0 +1,64 @@
+/* Share Preview */
+
+.share-preview {
+  width: 100%;
+  max-width: 480px;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background: var(--surface-1);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 40px -12px rgba(8, 80, 65, 0.18),
+              0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.share-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--teal-50);
+  font-size: 24px;
+}
+
+.share-preview h2 {
+  margin: 0 0 1.5rem;
+  color: var(--teal-800);
+  font-size: 24px;
+}
+
+.share-label {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.shared-password {
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--surface-0);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 18px;
+  word-break: break-all;
+}
+
+.share-note {
+  margin: 1.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .share-preview {
+    width: calc(100% - 32px);
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+  }
+}
+
