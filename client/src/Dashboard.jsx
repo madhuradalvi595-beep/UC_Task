@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { io } from "socket.io-client";
 import Navbar from "./components/Navbar.jsx";
 import { useAuth } from "./context/authContext.jsx";
 import apiRequest from "./api.js";
@@ -10,6 +12,7 @@ const Dashboard = () => {
 
     const [endpoints, setEndpoints] = useState([]);
     const [events, setEvents] = useState([]);
+    const [latestDeliveryUpdate, setLatestDeliveryUpdate] = useState(null);
 
     useEffect(() => {
 
@@ -41,6 +44,41 @@ const Dashboard = () => {
         if (accessToken) {
             loadData();
         }
+
+    }, [accessToken]);
+
+    // Socket.IO connection for live delivery updates
+    useEffect(() => {
+
+        if (!accessToken) {
+            return;
+        }
+
+        const socket = io("http://localhost:5000", {
+            auth: {
+                token: accessToken
+            }
+        });
+
+        socket.on("connect", () => {
+            console.log("Socket connected:", socket.id);
+        });
+
+        socket.on("delivery-update", (data) => {
+
+            console.log("Live delivery update:", data);
+
+            setLatestDeliveryUpdate(data);
+
+        });
+
+        socket.on("connect_error", (error) => {
+            console.log("Socket connection failed:", error.message);
+        });
+
+        return () => {
+            socket.disconnect();
+        };
 
     }, [accessToken]);
 
@@ -107,6 +145,35 @@ const Dashboard = () => {
                     </div>
 
                 </section>
+
+                {/* Live Delivery Update */}
+                {latestDeliveryUpdate && (
+
+                    <section className="info-card">
+
+                        <div className="info-icon">
+                            ⚡
+                        </div>
+
+                        <div>
+                            <h3>Live Delivery Update</h3>
+
+                            <p>
+                                Delivery ID: {latestDeliveryUpdate.deliveryId}
+                            </p>
+
+                            <p>
+                                Status: {latestDeliveryUpdate.status}
+                            </p>
+
+                            <p>
+                                Attempts: {latestDeliveryUpdate.attemptCount}
+                            </p>
+                        </div>
+
+                    </section>
+
+                )}
 
                 <section className="section-header">
 

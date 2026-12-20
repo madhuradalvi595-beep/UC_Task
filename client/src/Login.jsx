@@ -64,10 +64,18 @@ const Login = () => {
                 </p>
 
                 {error && (
-                    <div className="error-box">
-                        {error}
-                    </div>
-                )}
+    <div className="error-box">
+        {error}
+
+        {error.toLowerCase().includes("verify") && (
+            <p>
+                <Link to="/verify-email" state={{ email }}>
+                    Verify your email here
+                </Link>
+            </p>
+        )}
+    </div>
+)}
 
                 <form onSubmit={handleLogin}>
 

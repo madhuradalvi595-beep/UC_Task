@@ -4,14 +4,14 @@ import {
     Route,
     Navigate
 } from "react-router-dom";
-
+import Deliveries from "./Deliveries.jsx";
 import Login from "./Login.jsx";
 import Signup from "./Signup.jsx";
 import Dashboard from "./Dashboard.jsx";
 import Endpoints from "./Endpoints.jsx";
 import SendEvent from "./SendEvent.jsx";
 import Events from "./Events.jsx";
-
+import VerifyEmail from "./VerifyEmail.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
 const App = () => {
@@ -86,7 +86,18 @@ const App = () => {
                         />
                     }
                 />
-
+<Route
+    path="/verify-email"
+    element={<VerifyEmail />}
+/>
+<Route
+    path="/deliveries"
+    element={
+        <ProtectedRoute>
+            <Deliveries />
+        </ProtectedRoute>
+    }
+/>
             </Routes>
 
         </BrowserRouter>

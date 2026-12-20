@@ -37,6 +37,7 @@ const Navbar = () => {
                 <Link to="/endpoints">Endpoints</Link>
                 <Link to="/send-event">Send Event</Link>
                 <Link to="/events">Events</Link>
+                <Link to="/deliveries">Deliveries</Link>
             </div>
 
             <div className="nav-actions">

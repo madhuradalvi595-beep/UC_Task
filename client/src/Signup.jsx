@@ -44,7 +44,9 @@ const Signup = () => {
                 return;
             }
 
-            navigate("/login");
+            navigate("/verify-email", {
+    state: { email }
+});
 
         } catch (error) {
             setError("Unable to connect to server");
